@@ -56,7 +56,7 @@ input[type=radio], input[type=checkbox] { width: auto; min-height: 0; }
 .grade { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .card { background: var(--superficie); border-radius: var(--raio); box-shadow: var(--sombra); padding: 10px; display: flex; flex-direction: column; }
 .card-link { text-decoration: none; color: inherit; flex: 1; }
-.card img { width: 100%; height: auto; aspect-ratio: 1; background: #fff4f8; border-radius: 10px; }
+.card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #fff4f8; border-radius: 10px; }
 .card h2 { font-size: .95rem; margin: 6px 0; }
 .card-rodape { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
 .tag { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); }
@@ -66,7 +66,7 @@ input[type=radio], input[type=checkbox] { width: auto; min-height: 0; }
 
 .voltar { display: inline-block; margin-bottom: 8px; }
 .detalhe { display: grid; gap: 14px; background: #fff; border-radius: var(--raio); padding: 14px; box-shadow: var(--sombra); }
-.detalhe img { width: 100%; max-width: 260px; height: auto; justify-self: center; }
+.detalhe img { width: 100%; max-width: 260px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; justify-self: center; }
 .preco { font-size: 1.5rem; font-weight: 700; color: var(--primaria-esc); }
 .dica { color: var(--suave); font-size: .88rem; }
 .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -79,7 +79,7 @@ input[type=radio], input[type=checkbox] { width: auto; min-height: 0; }
 .lista-itens { list-style: none; padding: 0; margin: 0 0 12px; }
 .item { display: grid; grid-template-columns: 56px 1fr auto; grid-template-areas: "img info total" "img qtd remover";
   gap: 6px 10px; align-items: center; background: #fff; padding: 10px; border-radius: var(--raio); box-shadow: var(--sombra); margin-bottom: 8px; }
-.item img { grid-area: img; } .item-info { grid-area: info; display: flex; flex-direction: column; }
+.item img { grid-area: img; object-fit: cover; border-radius: 8px; } .item-info { grid-area: info; display: flex; flex-direction: column; }
 .item .stepper { grid-area: qtd; justify-self: start; } .item-total { grid-area: total; font-weight: 700; }
 .item > form:last-child { grid-area: remover; justify-self: end; }
 .item-info small { color: var(--suave); }

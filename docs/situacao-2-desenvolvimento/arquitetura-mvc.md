@@ -27,7 +27,7 @@ app/
 ├── controllers/         # C — rotas HTTP (Blueprints), sem SQL
 │   ├── catalogo.py  auth.py  carrinho.py  pedido.py  admin.py  feedback.py  erros.py
 ├── views/templates/     # V — HTML (Jinja2)
-└── static/              # V — css/estilo.css, js/app.js, img/*.svg
+└── static/              # V — css/estilo.css, js/app.js, img/ (fotos .jpg dos produtos e logo .svg)
 ```
 
 - **Model** não conhece HTTP: recebe dados, valida e lança `ErroValidacao` com uma mensagem para o usuário.

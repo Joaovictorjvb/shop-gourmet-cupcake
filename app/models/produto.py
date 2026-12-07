@@ -4,7 +4,10 @@ import unicodedata
 from app.models.db import get_db
 from app.utils import ErroValidacao
 
-IMAGENS = ["cupcake-rosa.svg", "cupcake-chocolate.svg", "cupcake-vermelho.svg", "cupcake-caramelo.svg",
+FOTOS = ["baunilha-morango.jpg", "chocolate-belga.jpg", "red-velvet.jpg", "doce-de-leite.jpg",
+         "limao-siciliano.jpg", "nutella-avela.jpg", "cenoura-vegana.jpg", "frutas-vermelhas-vegano.jpg",
+         "pistache-gourmet.jpg", "caixa-degustacao.jpg"]
+IMAGENS = FOTOS + ["cupcake-rosa.svg", "cupcake-chocolate.svg", "cupcake-vermelho.svg", "cupcake-caramelo.svg",
            "cupcake-amarelo.svg", "cupcake-roxo.svg", "cupcake-verde.svg"]
 
 
