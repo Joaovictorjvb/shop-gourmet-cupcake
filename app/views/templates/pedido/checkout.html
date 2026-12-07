@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block titulo %}Finalizar pedido{% endblock %}
+{% block conteudo %}
+<h1>Finalizar pedido</h1>
+<form method="post" novalidate data-validar class="checkout">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+  <fieldset>
+    <legend>1. Endereço de entrega</legend>
+    {% for e in enderecos %}
+    <label class="opcao">
+      <input type="radio" name="endereco_id" value="{{ e.id }}" {% if loop.first and form.get('endereco_id') != 'novo' %}checked{% endif %} data-endereco>
+      {{ e.logradouro }}, {{ e.numero }}{% if e.complemento %} - {{ e.complemento }}{% endif %} · {{ e.bairro }}, {{ e.cidade }}/{{ e.uf }}
+    </label>
+    {% endfor %}
+    <label class="opcao">
+      <input type="radio" name="endereco_id" value="novo" {% if not enderecos or form.get('endereco_id') == 'novo' %}checked{% endif %} data-endereco>
+      Novo endereço
+    </label>
+    <div class="grupo" data-novo-endereco>
+      {{ campo('cep', 'CEP', form.get('cep'), erro=campo_erro, attrs='inputmode="numeric" data-mascara="cep" placeholder="00000-000"') }}
+      {{ campo('logradouro', 'Rua / Avenida', form.get('logradouro'), erro=campo_erro) }}
+      <div class="duas-colunas">
+        {{ campo('numero', 'Número', form.get('numero'), erro=campo_erro) }}
+        {{ campo('complemento', 'Complemento', form.get('complemento'), erro=campo_erro, obrig=false) }}
+      </div>
+      {{ campo('bairro', 'Bairro', form.get('bairro'), erro=campo_erro) }}
+      <div class="duas-colunas">
+        {{ campo('cidade', 'Cidade', form.get('cidade'), erro=campo_erro) }}
+        {{ campo('uf', 'UF', form.get('uf'), erro=campo_erro, attrs='maxlength="2" placeholder="SP"') }}
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Pagamento</legend>
+    {% for chave, rotulo in metodos.items() %}
+    <label class="opcao">
+      <input type="radio" name="metodo" value="{{ chave }}" {% if form.get('metodo', 'pix') == chave %}checked{% endif %} data-metodo> {{ rotulo }}
+    </label>
+    {% endfor %}
+    <div class="grupo" data-cartao>
+      <p class="dica">Ambiente de demonstração: use 4111 1111 1111 1111 (aprovado) ou 4000 0000 0002 0000 (recusado). Nenhuma cobrança real é feita.</p>
+      {{ campo('cartao_numero', 'Número do cartão', '', erro=campo_erro, attrs='inputmode="numeric" autocomplete="cc-number" data-mascara="cartao"') }}
+      <div class="duas-colunas">
+        {{ campo('cartao_validade', 'Validade (MM/AA)', '', erro=campo_erro, attrs='inputmode="numeric" autocomplete="cc-exp" data-mascara="validade" placeholder="12/29"') }}
+        {{ campo('cartao_cvv', 'CVV', '', 'password', campo_erro, attrs='inputmode="numeric" autocomplete="cc-csc" maxlength="4"') }}
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Observações (opcional)</legend>
+    <label for="observacao" class="sr-only">Observações</label>
+    <textarea id="observacao" name="observacao" maxlength="250" rows="2" placeholder="Ex.: entregar na portaria">{{ form.get('observacao', '') }}</textarea>
+  </fieldset>
+
+  <section class="resumo">
+    {% for i in resumo.itens %}<p><span>{{ i.quantidade }}× {{ i.produto.nome }}</span><span>{{ i.total | moeda }}</span></p>{% endfor %}
+    <p><span>Entrega</span><span>{{ 'Grátis' if resumo.frete == 0 else resumo.frete | moeda }}</span></p>
+    <p class="total"><span>Total</span><span>{{ resumo.total | moeda }}</span></p>
+    <button class="btn btn-bloco" type="submit" data-enviando="Processando pagamento...">Confirmar e pagar</button>
+  </section>
+</form>
+{% endblock %}

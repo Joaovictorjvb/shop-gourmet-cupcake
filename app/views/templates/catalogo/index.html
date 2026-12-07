@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titulo %}Vitrine{% endblock %}
+{% block conteudo %}
+<section class="hero">
+  <h1>Cupcakes artesanais, entregues fresquinhos.</h1>
+  <p>Frete grátis em pedidos a partir de {{ 80 | moeda }}.</p>
+</section>
+
+<form class="busca" method="get" action="{{ url_for('catalogo.index') }}" role="search">
+  <label for="q" class="sr-only">Buscar sabor</label>
+  <input id="q" name="q" type="search" placeholder="Buscar sabor, ex.: chocolate" value="{{ busca }}">
+  {% if categoria_id %}<input type="hidden" name="categoria" value="{{ categoria_id }}">{% endif %}
+  <button class="btn" type="submit">Buscar</button>
+</form>
+
+<nav class="chips" aria-label="Categorias">
+  <a href="{{ url_for('catalogo.index', q=busca or None) }}" class="chip {{ 'ativo' if not categoria_id }}">Todos</a>
+  {% for c in categorias %}
+    <a href="{{ url_for('catalogo.index', categoria=c.id, q=busca or None) }}" class="chip {{ 'ativo' if categoria_id == c.id }}">{{ c.nome }}</a>
+  {% endfor %}
+</nav>
+
+{% if produtos %}
+<ul class="grade">
+  {% for p in produtos %}
+  <li class="card" data-testid="produto-{{ p.id }}">
+    <a href="{{ url_for('catalogo.detalhe', produto_id=p.id) }}" class="card-link">
+      <img src="{{ url_for('static', filename='img/' ~ p.imagem) }}" alt="Cupcake {{ p.nome }}" width="160" height="160" loading="lazy">
+      <span class="tag">{{ p.categoria }}</span>
+      <h2>{{ p.nome }}</h2>
+    </a>
+    <div class="card-rodape">
+      <strong>{{ p.preco | moeda }}</strong>
+      {% if p.estoque > 0 %}
+      <form method="post" action="{{ url_for('carrinho.adicionar', produto_id=p.id) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <input type="hidden" name="voltar" value="{{ request.full_path }}">
+        <button class="btn btn-mini" type="submit" aria-label="Adicionar {{ p.nome }} ao carrinho">+ Adicionar</button>
+      </form>
+      {% else %}
+      <span class="esgotado">Esgotado</span>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="vazio">
+  <p>Nenhum cupcake encontrado{% if busca %} para “{{ busca }}”{% endif %}.</p>
+  <a class="btn" href="{{ url_for('catalogo.index') }}">Ver todos os sabores</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block titulo %}Criar conta{% endblock %}
+{% block conteudo %}
+<section class="cartao-form">
+  <h1>Criar conta</h1>
+  <p class="dica">Leva menos de 1 minuto. Campos com * são obrigatórios.</p>
+  <form method="post" novalidate data-validar>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    {{ campo('nome', 'Nome completo', form.get('nome'), erro=campo_erro, attrs='autocomplete="name" minlength="3"') }}
+    {{ campo('email', 'E-mail', form.get('email'), 'email', campo_erro, attrs='autocomplete="email"') }}
+    {{ campo('telefone', 'Celular (WhatsApp)', form.get('telefone'), 'tel', campo_erro, false, 'autocomplete="tel" data-mascara="telefone" placeholder="(11) 91234-5678"') }}
+    {{ campo('senha', 'Senha', '', 'password', campo_erro, attrs='autocomplete="new-password" minlength="8"') }}
+    <p class="dica">Mínimo de 8 caracteres, com letras e números.</p>
+    {{ campo('confirmar_senha', 'Confirmar senha', '', 'password', campo_erro, attrs='autocomplete="new-password"') }}
+    <button class="btn btn-bloco" type="submit">Criar minha conta</button>
+  </form>
+  <p>Já tem conta? <a href="{{ url_for('auth.login', proximo=request.args.get('proximo')) }}">Entrar</a></p>
+</section>
+{% endblock %}

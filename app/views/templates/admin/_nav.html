@@ -1,0 +1,6 @@
+<nav class="chips" aria-label="Administração">
+  <a class="chip {{ 'ativo' if request.endpoint == 'admin.painel' }}" href="{{ url_for('admin.painel') }}">Resumo</a>
+  <a class="chip {{ 'ativo' if request.endpoint == 'admin.pedidos' }}" href="{{ url_for('admin.pedidos') }}">Pedidos</a>
+  <a class="chip {{ 'ativo' if 'produto' in request.endpoint }}" href="{{ url_for('admin.produtos') }}">Produtos</a>
+  <a class="chip {{ 'ativo' if 'feedback' in request.endpoint }}" href="{{ url_for('admin.feedbacks') }}">Feedbacks</a>
+</nav>

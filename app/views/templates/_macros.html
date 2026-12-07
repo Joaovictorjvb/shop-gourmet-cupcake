@@ -1,0 +1,7 @@
+{% macro campo(nome, rotulo, valor='', tipo='text', erro=None, obrig=true, attrs='') -%}
+<div class="campo {{ 'com-erro' if erro == nome }}">
+  <label for="{{ nome }}">{{ rotulo }}{% if obrig %} <span aria-hidden="true">*</span>{% endif %}</label>
+  <input id="{{ nome }}" name="{{ nome }}" type="{{ tipo }}" value="{{ valor or '' }}" {% if obrig %}required{% endif %}
+         {% if erro == nome %}aria-invalid="true" autofocus{% endif %} {{ attrs | safe }}>
+</div>
+{%- endmacro %}

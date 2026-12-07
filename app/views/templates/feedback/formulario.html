@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo %}Feedback de teste{% endblock %}
+{% block conteudo %}
+<section class="cartao-form">
+  <h1>Ajude a melhorar o app</h1>
+  <p class="dica">Formulário de validação por pares: relate bugs, sugestões de melhoria e anexe um snapshot (print) da tela.</p>
+  <form method="post" enctype="multipart/form-data" novalidate data-validar>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="campo {{ 'com-erro' if campo_erro == 'nome_testador' }}">
+      <label for="nome_testador">Seu nome *</label>
+      <input id="nome_testador" name="nome_testador" required minlength="3" value="{{ form.get('nome_testador', '') }}">
+    </div>
+    <div class="campo">
+      <label for="email_testador">E-mail (opcional)</label>
+      <input id="email_testador" name="email_testador" type="email" value="{{ form.get('email_testador', '') }}">
+    </div>
+    <div class="campo {{ 'com-erro' if campo_erro == 'tipo' }}">
+      <label for="tipo">Tipo *</label>
+      <select id="tipo" name="tipo" required>
+        <option value="">Selecione...</option>
+        {% for k, v in tipos.items() %}<option value="{{ k }}" {% if form.get('tipo') == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="campo {{ 'com-erro' if campo_erro == 'tela' }}">
+      <label for="tela">Tela *</label>
+      <select id="tela" name="tela" required>
+        <option value="">Selecione...</option>
+        {% for t in telas %}<option {% if form.get('tela') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="campo {{ 'com-erro' if campo_erro == 'descricao' }}">
+      <label for="descricao">O que aconteceu / sugestão *</label>
+      <textarea id="descricao" name="descricao" rows="4" required minlength="10">{{ form.get('descricao', '') }}</textarea>
+    </div>
+    <div class="campo">
+      <label for="passos">Passos para reproduzir (se for bug)</label>
+      <textarea id="passos" name="passos" rows="3" placeholder="1. Abri a vitrine&#10;2. Cliquei em...">{{ form.get('passos', '') }}</textarea>
+    </div>
+    <div class="campo">
+      <label for="severidade">Gravidade</label>
+      <select id="severidade" name="severidade">
+        {% for k, v in severidades.items() %}<option value="{{ k }}" {% if form.get('severidade') == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="campo">
+      <label for="dispositivo">Dispositivo / navegador</label>
+      <input id="dispositivo" name="dispositivo" placeholder="Ex.: Android 14 - Chrome" value="{{ form.get('dispositivo', '') }}">
+    </div>
+    <div class="campo {{ 'com-erro' if campo_erro == 'screenshot' }}">
+      <label for="screenshot">Snapshot da tela (PNG/JPG, até 3 MB)</label>
+      <input id="screenshot" name="screenshot" type="file" accept="image/*">
+    </div>
+    <button class="btn btn-bloco" type="submit">Enviar relato</button>
+  </form>
+</section>
+{% endblock %}

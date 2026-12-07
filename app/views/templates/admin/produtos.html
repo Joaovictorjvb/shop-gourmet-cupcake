@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Produtos{% endblock %}
+{% block conteudo %}
+<h1>Produtos</h1>
+{% include "admin/_nav.html" %}
+<a class="btn" href="{{ url_for('admin.produto_form') }}">+ Novo produto</a>
+<div class="tabela-rolagem"><table>
+  <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Ativo</th><th></th></tr></thead>
+  <tbody>
+  {% for p in produtos %}
+  <tr class="{{ 'alerta-estoque' if p.estoque < 5 }}">
+    <td>{{ p.nome }}</td><td>{{ p.categoria }}</td><td>{{ p.preco | moeda }}</td>
+    <td>{{ p.estoque }}</td><td>{{ 'Sim' if p.ativo else 'Não' }}</td>
+    <td><a href="{{ url_for('admin.produto_form', produto_id=p.id) }}">Editar</a></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Pedidos{% endblock %}
+{% block conteudo %}
+<h1>Pedidos</h1>
+{% include "admin/_nav.html" %}
+<form method="get" class="linha">
+  <label for="status">Filtrar por status</label>
+  <select id="status" name="status" onchange="this.form.submit()">
+    <option value="">Todos</option>
+    {% for k, v in status_rotulo.items() %}<option value="{{ k }}" {% if filtro == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+  </select>
+  <noscript><button class="btn btn-mini">Filtrar</button></noscript>
+</form>
+{% include "admin/_tabela_pedidos.html" with context %}
+{% endblock %}

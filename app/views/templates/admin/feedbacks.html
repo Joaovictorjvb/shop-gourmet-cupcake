@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Feedbacks{% endblock %}
+{% block conteudo %}
+<h1>Feedbacks da validação por pares</h1>
+{% include "admin/_nav.html" %}
+{% if feedbacks %}
+<ul class="lista-feedback">
+{% for f in feedbacks %}
+  <li class="bloco">
+    <p><strong>#{{ f.id }} · {{ tipos[f.tipo] }}</strong> · {{ f.tela }} · gravidade {{ severidades[f.severidade] }}</p>
+    <p>{{ f.descricao }}</p>
+    {% if f.passos %}<pre>{{ f.passos }}</pre>{% endif %}
+    <small>{{ f.nome_testador }}{% if f.dispositivo %} · {{ f.dispositivo }}{% endif %} · {{ f.criado_em | data_br }}</small>
+    {% if f.screenshot %}<p><a href="{{ url_for('static', filename='uploads/' ~ f.screenshot) }}" target="_blank" rel="noopener">Ver snapshot</a></p>{% endif %}
+    <form method="post" action="{{ url_for('admin.feedback_status', feedback_id=f.id) }}" class="linha">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <select name="status" aria-label="Status do feedback {{ f.id }}">
+        {% for k, v in status.items() %}<option value="{{ k }}" {% if f.status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-mini" type="submit">Atualizar</button>
+    </form>
+  </li>
+{% endfor %}
+</ul>
+{% else %}<p class="vazio">Nenhum feedback recebido ainda.</p>{% endif %}
+{% endblock %}

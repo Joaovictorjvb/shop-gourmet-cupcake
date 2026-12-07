@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Meus pedidos{% endblock %}
+{% block conteudo %}
+<h1>Meus pedidos</h1>
+{% if pedidos %}
+<ul class="lista-pedidos">
+  {% for p in pedidos %}
+  <li><a href="{{ url_for('pedido.detalhe', pedido_id=p.id) }}">
+    <strong>Pedido #{{ p.id }}</strong>
+    <span class="status status-{{ p.status }}">{{ status_rotulo[p.status] }}</span>
+    <small>{{ p.criado_em | data_br }} · {{ p.total | moeda }}</small>
+  </a></li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="vazio"><p>Você ainda não fez pedidos.</p><a class="btn" href="{{ url_for('catalogo.index') }}">Ver a vitrine</a></div>
+{% endif %}
+{% endblock %}

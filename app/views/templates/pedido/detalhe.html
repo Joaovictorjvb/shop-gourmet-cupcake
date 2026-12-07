@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Pedido #{{ pedido.id }}{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{{ url_for('pedido.meus_pedidos') }}">← Meus pedidos</a>
+<h1>Pedido #{{ pedido.id }}</h1>
+<p><span class="status status-{{ pedido.status }}" data-testid="status">{{ status_rotulo[pedido.status] }}</span></p>
+
+{% if pedido.status != 'cancelado' %}
+<ol class="linha-tempo" aria-label="Acompanhamento da entrega">
+  {% set atual = etapas.index(pedido.status) if pedido.status in etapas else -1 %}
+  {% for e in etapas %}
+  <li class="{{ 'feito' if loop.index0 <= atual }}">{{ status_rotulo[e] }}</li>
+  {% endfor %}
+</ol>
+{% endif %}
+
+<section class="resumo">
+  {% for i in itens %}<p><span>{{ i.quantidade }}× {{ i.nome }}</span><span>{{ i.total | moeda }}</span></p>{% endfor %}
+  <p><span>Entrega</span><span>{{ 'Grátis' if pedido.taxa_entrega == 0 else pedido.taxa_entrega | moeda }}</span></p>
+  <p class="total"><span>Total</span><span>{{ pedido.total | moeda }}</span></p>
+</section>
+
+<section class="bloco">
+  <h2>Pagamento</h2>
+  <p>{{ metodos[pedido.metodo] }}{% if pedido.cartao_final %} final {{ pedido.cartao_final }}{% endif %} · <strong>{{ pedido.status_pagamento }}</strong></p>
+  {% if pedido.metodo == 'pix' and pedido.codigo_transacao %}<p class="dica">Código Pix (simulado): {{ pedido.codigo_transacao }}</p>{% endif %}
+  <h2>Entrega</h2>
+  <p>{{ pedido.logradouro }}, {{ pedido.numero }}{% if pedido.complemento %} - {{ pedido.complemento }}{% endif %} · {{ pedido.bairro }}, {{ pedido.cidade }}/{{ pedido.uf }}</p>
+  {% if pedido.observacao %}<p class="dica">Obs.: {{ pedido.observacao }}</p>{% endif %}
+</section>
+
+<section class="bloco">
+  <h2>Histórico</h2>
+  <ul class="historico">{% for h in historico %}<li>{{ h.registrado_em | data_br }} · {{ status_rotulo[h.status] }}</li>{% endfor %}</ul>
+</section>
+
+{% if pedido.status in ('aguardando_pagamento', 'confirmado') and pedido.usuario_id == g.usuario.id %}
+<form method="post" action="{{ url_for('pedido.cancelar', pedido_id=pedido.id) }}" data-confirmar="Deseja mesmo cancelar o pedido #{{ pedido.id }}?">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <button class="btn btn-perigo btn-bloco" type="submit">Cancelar pedido</button>
+</form>
+{% endif %}
+{% endblock %}

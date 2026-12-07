@@ -1,0 +1,28 @@
+{% set pedidos_tab = pedidos if pedidos is defined else recentes %}
+{% if pedidos_tab %}
+<div class="tabela-rolagem"><table>
+  <thead><tr><th>#</th><th>Cliente</th><th>Total</th><th>Status</th><th>Ação</th></tr></thead>
+  <tbody>
+  {% for p in pedidos_tab %}
+    <tr>
+      <td><a href="{{ url_for('pedido.detalhe', pedido_id=p.id) }}">{{ p.id }}</a></td>
+      <td>{{ p.cliente }}</td>
+      <td>{{ p.total | moeda }}</td>
+      <td><span class="status status-{{ p.status }}">{{ status_rotulo[p.status] }}</span></td>
+      <td>
+        {% if transicoes is defined and transicoes[p.status] %}
+        <form method="post" action="{{ url_for('admin.pedido_status', pedido_id=p.id) }}" class="linha">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <input type="hidden" name="voltar" value="{{ request.full_path }}">
+          <select name="status" aria-label="Novo status do pedido {{ p.id }}">
+            {% for s in transicoes[p.status] | sort %}<option value="{{ s }}">{{ status_rotulo[s] }}</option>{% endfor %}
+          </select>
+          <button class="btn btn-mini" type="submit">Aplicar</button>
+        </form>
+        {% else %}—{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="vazio">Nenhum pedido.</p>{% endif %}

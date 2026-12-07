@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Painel{% endblock %}
+{% block conteudo %}
+<h1>Painel da loja</h1>
+{% include "admin/_nav.html" %}
+<div class="indicadores">
+  <div><small>Pedidos</small><strong>{{ ind.pedidos }}</strong></div>
+  <div><small>Faturamento</small><strong>{{ ind.receita | moeda }}</strong></div>
+  <div><small>Em andamento</small><strong>{{ ind.abertos }}</strong></div>
+  <div><small>Estoque baixo</small><strong>{{ ind.estoque_baixo }}</strong></div>
+</div>
+<h2>Pedidos recentes</h2>
+{% include "admin/_tabela_pedidos.html" with context %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Carrinho{% endblock %}
+{% block conteudo %}
+<h1>Seu carrinho</h1>
+{% if resumo.itens %}
+<ul class="lista-itens">
+  {% for i in resumo.itens %}
+  <li class="item" data-testid="item-{{ i.produto.id }}">
+    <img src="{{ url_for('static', filename='img/' ~ i.produto.imagem) }}" alt="" width="56" height="56">
+    <div class="item-info">
+      <strong>{{ i.produto.nome }}</strong>
+      <small>{{ i.produto.preco | moeda }} cada</small>
+    </div>
+    <form method="post" action="{{ url_for('carrinho.atualizar', produto_id=i.produto.id) }}" class="stepper" data-stepper data-autoenvio>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button type="button" data-menos aria-label="Diminuir {{ i.produto.nome }}">−</button>
+      <input name="quantidade" type="number" min="0" max="20" value="{{ i.quantidade }}" aria-label="Quantidade de {{ i.produto.nome }}">
+      <button type="button" data-mais aria-label="Aumentar {{ i.produto.nome }}">+</button>
+    </form>
+    <span class="item-total">{{ i.total | moeda }}</span>
+    <form method="post" action="{{ url_for('carrinho.remover', produto_id=i.produto.id) }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button class="link perigo" type="submit" aria-label="Remover {{ i.produto.nome }}">Remover</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+<section class="resumo">
+  <p><span>Subtotal</span><span>{{ resumo.subtotal | moeda }}</span></p>
+  <p><span>Entrega</span><span>{{ 'Grátis' if resumo.frete == 0 else resumo.frete | moeda }}</span></p>
+  {% if resumo.falta_frete_gratis > 0 %}<p class="dica">Faltam {{ resumo.falta_frete_gratis | moeda }} para frete grátis.</p>{% endif %}
+  <p class="total"><span>Total</span><span data-testid="total">{{ resumo.total | moeda }}</span></p>
+  <a class="btn btn-bloco" href="{{ url_for('pedido.checkout') }}">Finalizar pedido</a>
+  <a class="btn btn-sec btn-bloco" href="{{ url_for('catalogo.index') }}">Continuar comprando</a>
+</section>
+{% else %}
+<div class="vazio">
+  <p>Seu carrinho está vazio.</p>
+  <a class="btn" href="{{ url_for('catalogo.index') }}">Escolher cupcakes</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block titulo %}{{ 'Editar' if produto else 'Novo' }} produto{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{{ url_for('admin.produtos') }}">← Produtos</a>
+<section class="cartao-form">
+  <h1>{{ 'Editar' if produto else 'Novo' }} produto</h1>
+  <form method="post" novalidate data-validar>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    {{ campo('nome', 'Nome', dados.get('nome'), erro=campo_erro, attrs='minlength="3"') }}
+    <div class="campo {{ 'com-erro' if campo_erro == 'descricao' }}">
+      <label for="descricao">Descrição *</label>
+      <textarea id="descricao" name="descricao" rows="3" required minlength="10">{{ dados.get('descricao', '') }}</textarea>
+    </div>
+    <div class="campo {{ 'com-erro' if campo_erro == 'categoria_id' }}">
+      <label for="categoria_id">Categoria *</label>
+      <select id="categoria_id" name="categoria_id" required>
+        <option value="">Selecione...</option>
+        {% for c in categorias %}<option value="{{ c.id }}" {% if dados.get('categoria_id')|string == c.id|string %}selected{% endif %}>{{ c.nome }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="duas-colunas">
+      {{ campo('preco', 'Preço (R$)', dados.get('preco'), erro=campo_erro, attrs='inputmode="decimal"') }}
+      {{ campo('estoque', 'Estoque', dados.get('estoque', 0), 'number', campo_erro, attrs='min="0"') }}
+    </div>
+    <div class="campo">
+      <label for="imagem">Imagem</label>
+      <select id="imagem" name="imagem">
+        {% for i in imagens %}<option {% if dados.get('imagem') == i %}selected{% endif %}>{{ i }}</option>{% endfor %}
+      </select>
+    </div>
+    <label class="opcao"><input type="checkbox" name="ativo" value="1" {% if dados.get('ativo') in (1, '1', 'on', True) %}checked{% endif %}> Visível na vitrine</label>
+    <button class="btn btn-bloco" type="submit">Salvar</button>
+  </form>
+</section>
+{% endblock %}

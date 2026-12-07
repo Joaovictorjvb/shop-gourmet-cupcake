@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<section class="cartao-form">
+  <h1>Entrar</h1>
+  <form method="post" novalidate data-validar>
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    {{ campo('email', 'E-mail', email, 'email', attrs='autocomplete="email"') }}
+    {{ campo('senha', 'Senha', '', 'password', attrs='autocomplete="current-password"') }}
+    <button class="btn btn-bloco" type="submit">Entrar</button>
+  </form>
+  <p>Ainda não tem conta? <a href="{{ url_for('auth.cadastro', proximo=request.args.get('proximo')) }}">Criar conta</a></p>
+</section>
+{% endblock %}

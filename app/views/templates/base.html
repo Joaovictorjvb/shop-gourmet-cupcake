@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c2185b">
+  <title>{% block titulo %}Cupcake Gourmet{% endblock %} · Cupcake Gourmet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="{{ url_for('catalogo.index') }}" aria-label="Cupcake Gourmet - início">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="32" height="32"> Cupcake Gourmet
+    </a>
+    <nav class="menu-topo" aria-label="Conta">
+      {% if g.usuario %}
+        {% if g.usuario.perfil == 'admin' %}<a href="{{ url_for('admin.painel') }}">Painel</a>{% endif %}
+        <span class="ola">Olá, {{ g.usuario.nome.split()[0] }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="link" type="submit">Sair</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Entrar</a>
+        <a href="{{ url_for('auth.cadastro') }}" class="btn btn-mini">Criar conta</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main id="conteudo" class="conteudo">
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+      {% for categoria, msg in mensagens %}
+        <div class="alerta alerta-{{ categoria }}" role="{{ 'alert' if categoria == 'erro' else 'status' }}">
+          {{ msg }} <button class="fechar" type="button" aria-label="Fechar aviso">×</button>
+        </div>
+      {% endfor %}
+    {% endwith %}
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <nav class="barra-inferior" aria-label="Navegação principal">
+    <a href="{{ url_for('catalogo.index') }}" class="{{ 'ativo' if request.blueprint == 'catalogo' }}"><span aria-hidden="true">🧁</span>Vitrine</a>
+    <a href="{{ url_for('carrinho.ver') }}" class="{{ 'ativo' if request.blueprint == 'carrinho' }}" data-testid="nav-carrinho">
+      <span aria-hidden="true">🛒</span>Carrinho
+      <b class="contador" id="contador-carrinho" {% if not itens_no_carrinho %}hidden{% endif %}>{{ itens_no_carrinho }}</b>
+    </a>
+    <a href="{{ url_for('pedido.meus_pedidos') }}" class="{{ 'ativo' if request.blueprint == 'pedido' }}"><span aria-hidden="true">📦</span>Pedidos</a>
+    <a href="{{ url_for('feedback.formulario') }}" class="{{ 'ativo' if request.blueprint == 'feedback' }}"><span aria-hidden="true">💬</span>Feedback</a>
+  </nav>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

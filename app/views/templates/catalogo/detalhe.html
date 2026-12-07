@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}{{ produto.nome }}{% endblock %}
+{% block conteudo %}
+<a class="voltar" href="{{ url_for('catalogo.index') }}">← Voltar à vitrine</a>
+<article class="detalhe">
+  <img src="{{ url_for('static', filename='img/' ~ produto.imagem) }}" alt="Cupcake {{ produto.nome }}" width="260" height="260">
+  <div>
+    <span class="tag">{{ produto.categoria }}</span>
+    <h1>{{ produto.nome }}</h1>
+    <p>{{ produto.descricao }}</p>
+    <p class="preco">{{ produto.preco | moeda }}</p>
+    {% if produto.estoque > 0 %}
+    <form method="post" action="{{ url_for('carrinho.adicionar', produto_id=produto.id) }}" class="linha">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <label for="quantidade">Quantidade</label>
+      <div class="stepper" data-stepper>
+        <button type="button" data-menos aria-label="Diminuir">−</button>
+        <input id="quantidade" name="quantidade" type="number" min="1" max="{{ [produto.estoque, 20] | min }}" value="1" inputmode="numeric">
+        <button type="button" data-mais aria-label="Aumentar">+</button>
+      </div>
+      <button class="btn" type="submit">Adicionar ao carrinho</button>
+    </form>
+    <p class="dica">{{ produto.estoque }} unidade(s) disponível(is) hoje.</p>
+    {% else %}
+    <p class="esgotado">Esgotado no momento. Volte amanhã!</p>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}
