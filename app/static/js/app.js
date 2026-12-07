@@ -1,4 +1,4 @@
-/* Cupcake Gourmet - comportamentos do front-end (JavaScript puro, sem dependências). */
+/* Ateliê do Cupcake - comportamentos do front-end (JavaScript puro, sem dependências). */
 "use strict";
 
 const Mascaras = {

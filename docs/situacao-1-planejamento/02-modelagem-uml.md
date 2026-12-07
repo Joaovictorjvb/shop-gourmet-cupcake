@@ -13,7 +13,7 @@ flowchart LR
     T([👤 Testador])
     G([🏦 Gateway de Pagamento])
 
-    subgraph Sistema Cupcake Gourmet
+    subgraph Sistema Ateliê do Cupcake
         UC1((Navegar na vitrine))
         UC2((Buscar / filtrar sabores))
         UC3((Gerenciar carrinho))

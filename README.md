@@ -1,4 +1,4 @@
-# 🧁 Cupcake Gourmet
+# 🧁 Ateliê do Cupcake
 
 Aplicação web **mobile-first** para a loja virtual de cupcakes gourmet: vitrine, carrinho, cadastro, pagamento (simulado), acompanhamento de pedidos, painel do lojista e formulário de validação por pares.
 

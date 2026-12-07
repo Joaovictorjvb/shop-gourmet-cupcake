@@ -17,7 +17,7 @@
 
 ```mermaid
 mindmap
-  root((Cupcake Gourmet))
+  root((Ateliê do Cupcake))
     Vitrine
       Categorias
       Busca

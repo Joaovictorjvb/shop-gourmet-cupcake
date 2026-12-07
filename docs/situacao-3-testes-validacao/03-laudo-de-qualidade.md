@@ -1,6 +1,6 @@
 # Laudo de qualidade
 
-**Sistema**: Cupcake Gourmet v1.0 · **Data**: 01/12/2026 · **Responsável**: João Victor Barbosa Nery
+**Sistema**: Ateliê do Cupcake v1.0 · **Data**: 01/12/2026 · **Responsável**: João Victor Barbosa Nery
 
 ## 1. Resumo
 | Indicador | Resultado | Meta |

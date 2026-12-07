@@ -31,7 +31,7 @@ def cadastro():
         session["usuario_id"] = uid
         if carrinho:
             session["carrinho"] = carrinho  # não perde o carrinho ao criar conta no checkout
-        flash("Conta criada com sucesso! Bem-vindo(a) à Cupcake Gourmet.", "sucesso")
+        flash("Conta criada com sucesso! Bem-vindo(a) ao Ateliê do Cupcake.", "sucesso")
         return redirect(_destino_seguro(request.args.get("proximo")))
     return render_template("auth/cadastro.html", form={}, campo_erro=None)
 

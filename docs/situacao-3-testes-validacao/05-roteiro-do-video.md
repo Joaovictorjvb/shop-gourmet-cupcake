@@ -1,4 +1,4 @@
-# Roteiro — Apresentação do Cupcake Gourmet (vídeo de 5 minutos)
+# Roteiro — Apresentação do Ateliê do Cupcake (vídeo de 5 minutos)
 
 **Formato:** gravação de tela com narração, alternando os slides (`Apresentacao_Cupcake_Gourmet.pptx`) e o app funcionando.
 **Público:** tutores e professores do Projeto Integrador Transdisciplinar II.
@@ -11,7 +11,7 @@
 [Cena] Slide de capa.
 
 [Narração]
-Olá! Sou João Victor Barbosa Nery, RGM 34383051. Este é o Cupcake Gourmet, o resultado do meu Projeto Integrador Transdisciplinar II: um aplicativo web para uma loja virtual de cupcakes, com vitrine, carrinho, pagamento e acompanhamento da entrega.
+Olá! Sou João Victor Barbosa Nery, RGM 34383051. Este é o Ateliê do Cupcake, o resultado do meu Projeto Integrador Transdisciplinar II: um aplicativo web para uma loja virtual de cupcakes, com vitrine, carrinho, pagamento e acompanhamento da entrega.
 
 ## Do PIT I ao PIT II (0:25 – 0:55) · Slide 2
 
@@ -57,7 +57,7 @@ Para a validação por pares, o app tem um formulário próprio, onde quem testa
 ## Encerramento (4:40 – 5:00) · Slide 9
 
 [Narração]
-O Cupcake Gourmet entrega as dez histórias de usuário priorizadas, com qualidade medida e documentação completa no GitHub. Os próximos passos são integrar um gateway de pagamento real, preencher o endereço pelo CEP e transformar o site em um aplicativo instalável. Obrigado!
+O Ateliê do Cupcake entrega as dez histórias de usuário priorizadas, com qualidade medida e documentação completa no GitHub. Os próximos passos são integrar um gateway de pagamento real, preencher o endereço pelo CEP e transformar o site em um aplicativo instalável. Obrigado!
 
 ---
 

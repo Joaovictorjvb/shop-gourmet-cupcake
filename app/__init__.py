@@ -1,4 +1,4 @@
-"""Cupcake Gourmet - aplicação web (mobile-first) no padrão MVC.
+"""Ateliê do Cupcake - aplicação web (mobile-first) no padrão MVC.
 
 Model      -> app/models       (regras de negócio e acesso a dados)
 View       -> app/views        (templates Jinja2 + HTML/CSS/JS)

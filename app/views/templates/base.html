@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c2185b">
-  <title>{% block titulo %}Cupcake Gourmet{% endblock %} · Cupcake Gourmet</title>
+  <title>{% block titulo %}Ateliê do Cupcake{% endblock %} · Ateliê do Cupcake</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
-    <a class="marca" href="{{ url_for('catalogo.index') }}" aria-label="Cupcake Gourmet - início">
-      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="32" height="32"> Cupcake Gourmet
+    <a class="marca" href="{{ url_for('catalogo.index') }}" aria-label="Ateliê do Cupcake - início">
+      <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="32" height="32"> Ateliê do Cupcake
     </a>
     <nav class="menu-topo" aria-label="Conta">
       {% if g.usuario %}

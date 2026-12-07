@@ -1,5 +1,5 @@
 -- =====================================================================
--- Cupcake Gourmet - Projeto Físico do Banco de Dados
+-- Ateliê do Cupcake - Projeto Físico do Banco de Dados
 -- SGBD: SQLite 3 (compatível com MySQL/PostgreSQL com ajustes mínimos
 -- de tipos: INTEGER PRIMARY KEY AUTOINCREMENT -> SERIAL / AUTO_INCREMENT)
 -- Modelo lógico normalizado até a 3ª Forma Normal (3FN).
